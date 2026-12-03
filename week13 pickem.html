@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NFL Pick'em · Week 13</title>
+<style>
+:root{--green:#173e30;--lime:#d7eea2;--ink:#1c2b23;--muted:#7c8b80;--line:#e2e9e1;--bg:#f2f5f0}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,textarea{font:inherit}button{cursor:pointer}
+.wrap{max-width:1450px;margin:auto;padding:28px 32px}.brand{font-size:12px;font-weight:850;letter-spacing:.14em;color:var(--green);margin-bottom:24px}.brand span{background:var(--green);color:var(--lime);padding:8px 10px;border-radius:8px;margin-right:9px}
+.hero{background:var(--green);color:white;border-radius:20px;padding:28px 30px;display:flex;justify-content:space-between;align-items:center;gap:18px}.hero small{color:#c3dca1;font-size:10px;letter-spacing:.15em;font-weight:800}.hero h1{font-size:29px;line-height:1.2;margin:8px 0}.hero p{margin:0;color:#d1dfd2}.week{border:1px solid #6b8b79;border-radius:12px;padding:12px 17px;min-width:140px}.week b{display:block;font-size:19px}.week span{font-size:11px;color:#bfd2c2}
+.notice{background:#e8eee4;border-radius:10px;padding:13px 15px;margin:16px 0 20px;color:#526556;font-size:12px}.notice a,.sources a{color:#386745}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}.metric{background:#fff;border:1px solid var(--line);border-radius:12px;padding:13px 15px}.metric small{display:block;color:#829085;font-size:10px;font-weight:750}.metric b{display:block;font-size:16px;margin-top:3px}.metric .small{font-size:12px}
+.layout{display:grid;grid-template-columns:325px minmax(0,1fr);gap:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:16px}.side{padding:19px}.sidehead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.side h2{font-size:16px;margin:0}.sidehead span{font-size:11px;color:var(--muted)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}.filter{border:0;background:#eff3ed;color:#637367;border-radius:18px;padding:7px 10px;font-size:11px;font-weight:750}.filter.active{background:var(--green);color:#fff}.games{max-height:960px;overflow:auto;padding-right:3px}
+.game{display:block;text-align:left;width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:11px;padding:12px;margin-bottom:8px}.game.active{border:2px solid #759968;background:#f6faf1;padding:11px}.game .top,.game .bottom{display:flex;justify-content:space-between;gap:8px;font-size:10px;color:#859389}.game .top{font-weight:800}.game h3{margin:6px 0;font-size:13px}.badge{color:#55734e;background:#edf3e9;padding:3px 7px;border-radius:12px;font-weight:750}.badge.high{color:#a65d2c;background:#fff0e3}
+.detail{overflow:hidden}.detailtop{padding:24px 27px;border-bottom:1px solid var(--line)}.label{font-size:10px;letter-spacing:.13em;color:#829187;font-weight:800}.detailtop h2{font-size:24px;line-height:1.3;margin:5px 0}.sub{font-size:12px;color:#7d8c81}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:18px}.stat{background:#f4f7f2;border-radius:9px;padding:12px}.stat small{display:block;color:#7f8d80;font-size:10px;font-weight:700}.stat b{display:block;font-size:14px;margin-top:3px}.accent{color:#477743}
+.content{padding:22px 27px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.box{border:1px solid var(--line);border-radius:12px;padding:16px}.box.wide{grid-column:1/-1}.box h3{font-size:13px;margin:0 0 9px}.box p,.box li{font-size:12px;line-height:1.7;color:#596a5e}.box p{margin:7px 0}.box ol{padding-left:19px;margin:7px 0}.box li{margin-bottom:6px}.muted{font-size:11px!important;color:#89988c!important}
+.formula{display:grid;grid-template-columns:1fr 1fr;gap:12px}.team{background:#f6f8f4;border-radius:9px;padding:14px}.team h4{font-size:13px;margin:0 0 8px}.meter{display:flex;gap:4px;margin:11px 0}.meter i{height:8px;flex:1;background:#e8ede6;border-radius:3px}.meter i.on{background:#db9650}
+.pickrow{display:flex;gap:8px;flex-wrap:wrap}.pick{border:1px solid #dce5dc;background:white;border-radius:8px;padding:9px 13px;color:#405447;font-weight:700;font-size:12px}.pick.on{background:var(--green);border-color:var(--green);color:#fff}textarea{width:100%;min-height:70px;resize:vertical;border:1px solid #dce5dc;border-radius:8px;padding:10px}.sources,.foot{font-size:11px;color:#8a988d;margin-top:16px}.empty{font-size:12px;color:#8b988e;padding:14px 0}
+@media(max-width:760px){.wrap{padding:16px 13px}.hero{padding:21px;align-items:flex-start}.hero h1{font-size:23px}.week{min-width:105px;padding:9px}.summary{grid-template-columns:1fr 1fr}.layout,.grid,.formula{grid-template-columns:1fr}.games{max-height:350px}.box.wide{grid-column:auto}.detailtop,.content{padding:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand"><span>NFL</span> PICK'EM / WEEKLY BOARD</div>
+<section class="hero">
+<div><small>2026 REGULAR SEASON</small><h1>13주 차 전체 경기 분석</h1><p>선발과 부상, 핵심 상성, 양 팀의 승리 방정식</p></div>
+<div class="week"><span>현재 주차</span><b>WEEK 13</b><span>14경기 분석</span></div>
+</section>
+<div class="notice"><b>12월 3일 한국 시간 기준 수동 업데이트.</b> 이후 부상과 선발 상황은 바뀔 수 있습니다. 접속 시 자동으로 검색하지 않습니다. <a href="https://www.nfl.com/injuries/" target="_blank" rel="noopener">최신 NFL 부상 리포트 ↗</a></div>
+<div class="summary">
+<div class="metric"><small>이번 주 경기</small><b>14경기</b></div>
+<div class="metric"><small>TNF · 한국 시간</small><b>금 10:15</b></div>
+<div class="metric"><small>패커스 vs 세인츠</small><b>월 03:00</b></div>
+<div class="metric"><small>업셋 가능성 상위</small><b class="small">LAR · JAX · PIT</b></div>
+</div>
+<div class="layout">
+<aside class="panel side">
+<div class="sidehead"><h2>경기 보드</h2><span>한국 시간</span></div>
+<div class="filters">
+<button class="filter active" data-filter="all">전체</button>
+<button class="filter" data-filter="upset">업셋 주의</button>
+<button class="filter" data-filter="unpicked">픽 미선택</button>
+</div>
+<div id="games" class="games"></div>
+<p class="muted">휴식 팀: 볼티모어 · 인디애나폴리스 · 라스베이거스 · 뉴욕 제츠</p>
+</aside>
+<main id="detail" class="panel detail"></main>
+</div>
+<div class="foot">나의 픽과 메모는 이 브라우저에만 저장됩니다. 업셋 단계는 승률이 아닙니다.</div>
+</div>
+<script>
+const nfl="https://www.nfl.com/injuries/";
+const schedule="https://www.nfl.com/schedules/2026/by-week/week-13";
+const odds="https://www.vegasinsider.com/nfl/nfl-week-13-odds-2026/";
+const games=[
+{
+id:"kc-lar",away:"KC",home:"LAR",name:"치프스 vs 램스",time:"12.04 금 10:15",tag:"TNF",pick:"KC · 근소",dog:"LAR",risk:7,
+overview:"치프스를 고르지만 양 팀 OL 공백과 램스의 패스 러시 때문에 확신도는 낮습니다.",
+injury:"KC: Trey Smith(G), Jaylon Moore(OL), Jalen Royals(WR) 결장. Patrick Mahomes(QB)·Kenneth Walker III(RB)는 최종 훈련 전부 참가, 경기 상태 지정 없음. LAR: Coleman Shelton(C) 결장.",
+match:"치프스 대체 OL 대 마일스 개럿이 이끄는 램스 패스 러시가 첫 번째 관전 포인트입니다. 램스도 센터 공백을 안고 스태퍼드를 보호해야 합니다.",
+awayPlan:["워커의 러닝과 빠른 패스로 대체 OL의 보호 부담을 줄인다.","개럿을 상대로 추가 블로커와 스크린을 활용한다.","램스 센터 공백을 내부 압박으로 시험한다."],
+homePlan:["개럿과 내부 스턴트로 바뀐 치프스 보호 체계를 흔든다.","러닝과 빠른 패스로 스태퍼드에게 유리한 다운을 만든다.","마홈스의 포켓 이탈 후 깊은 패스를 끝까지 커버한다."],
+riskNote:"LAR는 12/2 기준 배당상 근소 열세. KC OL의 결장과 홈 패스 러시를 감안해 높은 단계로 평가.",
+source:"https://www.chiefs.com/news/week-13-injury-report-chiefs-vs-rams-2026"},
+{
+id:"det-atl",away:"DET",home:"ATL",name:"라이온스 vs 팔콘스",time:"12.07 월 03:00",pick:"DET",dog:"ATL",risk:4,
+overview:"디트로이트를 선택합니다. 다만 허친슨 없는 수비가 애틀랜타 공격을 얼마나 압박하느냐는 계속 지켜볼 부분입니다.",
+injury:"DET: Aidan Hutchinson(EDGE)은 시즌 아웃. 양 팀의 이번 주 최종 공격 선수·OL 출전 판정은 확인 필요.",
+match:"깁스의 러닝과 고프의 빠른 패스 대 팔콘스 수비. 애틀랜타는 디트로이트의 패스 러시 공백을 보호와 장거리 패스 기회로 연결해야 합니다.",
+awayPlan:["깁스를 러닝과 리시빙에 활용해 상대 LB를 움직인다.","실책 없이 긴 드라이브를 이어가 수비 부담을 줄인다.","다양한 압박과 로테이션으로 EDGE 공백을 보완한다."],
+homePlan:["러닝을 확립하고 플레이액션으로 라이온스 후방을 공격한다.","고프에게 내부 압박을 주고 빠른 패스 뒤 즉시 태클한다.","레드존 기회를 TD로 마무리해 득점 경쟁을 이어간다."],
+riskNote:"ATL 열세. 디트로이트 공격 우위에 무게를 뒀지만 수비 전방의 공백은 변수.",
+source:nfl},
+{
+id:"jax-chi",away:"JAX",home:"CHI",name:"재규어스 vs 베어스",time:"12.07 월 03:00",pick:"CHI · 근소",dog:"JAX",risk:7,
+overview:"홈 베어스를 근소하게 선택하지만 이번 주 가장 어려운 픽 중 하나입니다. 케일럽 윌리엄스의 건강 상태를 확인해야 합니다.",
+injury:"CHI: Caleb Williams(QB)의 주중 부상 상태와 최종 선발 확인 필요. JAX: Bhayshul Tuten(RB)의 발목 상태를 주시. 아직 최종 경기 출전 판정 전.",
+match:"상승세의 재규어스 공격 대 시카고 수비, 그리고 윌리엄스 대 재규어스 전방 압박의 두 싸움이 모두 중요합니다.",
+awayPlan:["러닝으로 시카고 수비를 당긴 뒤 로런스에게 플레이액션 기회를 준다.","윌리엄스의 스크램블 출구를 지키며 포켓 안에서 압박한다.","원정에서 턴오버를 줄이고 레드존 TD를 확보한다."],
+homePlan:["윌리엄스의 몸 상태에 맞춰 퀵 패스와 러닝을 조합한다.","로런스에게 내부 압박을 주고 깊은 패스를 제한한다.","접전 후반에 볼 관리와 필드 포지션을 지킨다."],
+riskNote:"JAX 열세. 우열이 근소하고 QB·러닝백 상태가 중요해 7단계.",
+source:"https://www.nfl.com/injuries/"},
+{
+id:"cin-cle",away:"CIN",home:"CLE",name:"벵갈스 vs 브라운스",time:"12.07 월 03:00",pick:"CIN",dog:"CLE",risk:4,
+overview:"벵갈스를 선택합니다. 다만 버로우의 발목과 클리블랜드 QB 상황을 금요일까지 확인해야 합니다.",
+injury:"CIN: Joe Burrow(QB)의 발목 상태와 훈련 참가 여부 확인 필요. CLE: Deshaun Watson(QB)은 무릎 부상으로 IR에 오른 것으로 보도; 실제 선발 QB 확인 필요.",
+match:"버로우의 빠른 패스 대 브라운스 전방 압박. 클리블랜드는 QB 교체 상황이라면 러닝과 수비로 경기 부담을 덜어야 합니다.",
+awayPlan:["빠른 패스와 러닝을 섞어 버로우의 압박 부담을 줄인다.","브라운스 러닝을 막아 긴 3다운을 만든다.","초반 리드를 확보해 상대가 패스를 늘리게 한다."],
+homePlan:["버로우에게 내부 압박을 주고 스크린에 즉시 반응한다.","러닝으로 선발 QB에게 유리한 다운을 제공한다.","턴오버와 스페셜팀으로 짧은 필드를 만든다."],
+riskNote:"CLE 열세. 버로우의 출전 여부가 달라지면 픽부터 재검토해야 합니다.",
+source:"https://www.nfl.com/injuries/"},
+{
+id:"gb-no",away:"GB",home:"NO",name:"패커스 vs 세인츠",time:"12.07 월 03:00",tag:"PACKERS",pick:"GB",dog:"NO",risk:4,
+overview:"패커스를 선택합니다. 세인츠 QB의 상태가 불확실하지만 패커스 역시 러닝과 리시버의 가용성부터 확인해야 합니다.",
+injury:"12/2 공식 리포트: GB Josh Jacobs(손가락), Christian Watson(뇌진탕·갈비뼈), Matthew Golden(발목), Micah Parsons(무릎)는 제한 참가; Kevin Zeitler(등·발목)는 불참. NO Tyler Shough(QB·오른쪽 어깨)는 불참. 최종 출전 판정 전.",
+match:"패커스가 러닝을 살려 러브에게 짧은 3다운을 제공할 수 있는지가 핵심입니다. 세인츠는 QB 선발에 맞춰 빠른 패스와 보호 계획을 조정해야 합니다.",
+awayPlan:["제이콥스 출전 여부에 맞춰 러닝백을 조합하고 러닝으로 패스 러시를 늦춘다.","왓슨·골든의 가용성에 맞춰 크래프트와 짧은 패스 타깃을 활용한다.","세인츠 QB에게 내부 압박을 주고 긴 3다운을 강요한다."],
+homePlan:["패커스 러닝을 제한해 러브에게 긴 패스 상황을 만든다.","선발 QB의 상태에 맞춰 빠른 패스와 러닝을 섞는다.","패커스의 실수를 턴오버와 짧은 필드로 연결한다."],
+riskNote:"NO 열세. 패커스 공격 자원과 세인츠 QB의 최종 출전 여부가 판단을 바꿀 수 있습니다.",
+source:"https://www.packers.com/news/packers-saints-injury-report-dec-2-2026"},
+{
+id:"sf-nyg",away:"SF",home:"NYG",name:"포티나이너스 vs 자이언츠",time:"12.07 월 03:00",pick:"SF · 조건부",dog:"NYG",risk:6,
+overview:"샌프란시스코를 선택하지만 QB 선발 상태에 따라 픽을 바꿀 수 있습니다. 자이언츠 수비가 접전을 만들 여지도 큽니다.",
+injury:"SF: Brock Purdy(QB)는 발목 부상 후 수요일 제한 참가, Mac Jones(QB)는 발목으로 불참. 최종 선발 미확정. NYG의 최종 공격 자원 상태도 확인 필요.",
+match:"샤나한의 러닝·플레이액션 대 자이언츠 수비. SF 선발 QB의 기동성과 패스 정확도가 공격 설계에 영향을 줄 수 있습니다.",
+awayPlan:["러닝과 모션으로 상대 수비의 반응을 확인한다.","선발 QB에게 빠른 패스와 플레이액션 선택지를 제공한다.","자이언츠의 빅플레이를 막고 긴 드라이브를 강요한다."],
+homePlan:["SF의 러닝 갭과 플레이액션에 규율을 유지한다.","선발 QB의 발목 상태에 맞춰 내부 압박을 조정한다.","러닝과 짧은 패스로 자이언츠 QB의 부담을 줄인다."],
+riskNote:"NYG 열세. SF의 QB 두 명 모두 부상 변수가 있어 픽의 신뢰도를 낮췄습니다.",
+source:"https://www.foxsports.com/stories/nfl/brock-purdy-mac-jones-injury-updates-kyle-shanahan-49ers-giants"},
+{
+id:"lac-tb",away:"LAC",home:"TB",name:"차저스 vs 버커니어스",time:"12.07 월 03:00",pick:"TB",dog:"LAC",risk:4,
+overview:"탬파베이를 선택합니다. 차저스 QB와 탬파베이 공격 자원들의 최종 상태를 확인할 필요가 있습니다.",
+injury:"LAC: Justin Herbert의 뇌진탕 회복 및 실제 선발 여부 확인 필요. TB: Baker Mayfield의 건강과 선발 여부는 이번 주 공식 리포트 확인.",
+match:"탬파베이 러닝 대 차저스 수비 전방. 차저스가 QB 상황에 관계없이 안정적인 패스 보호와 볼 관리를 확보할 수 있느냐가 중요합니다.",
+awayPlan:["선발 QB에 맞춰 퀵 패스와 러닝을 조합한다.","탬파베이 러닝을 제한해 긴 패스 상황을 만든다.","수비 턴오버를 득점으로 연결한다."],
+homePlan:["러닝으로 상대 수비를 당겨 플레이액션을 활용한다.","차저스 QB에게 압박을 주고 빠른 패스 후 즉시 태클한다.","턴오버를 줄이며 홈에서 초반 리드를 만든다."],
+riskNote:"LAC 열세. 두 팀의 실제 선발 QB에 따라 위험도는 달라질 수 있습니다.",
+source:nfl},
+{
+id:"was-ten",away:"WAS",home:"TEN",name:"커맨더스 vs 타이탄스",time:"12.07 월 03:00",pick:"WAS",dog:"TEN",risk:4,
+overview:"워싱턴을 선택합니다. 테네시가 러닝을 유지하고 다니엘스의 기동성을 막으면 접전을 만들 수 있습니다.",
+injury:"양 팀의 QB·OL·수비 전방 최종 부상 명단은 금요일 리포트 확인 필요.",
+match:"제이든 다니엘스의 기동성과 패스 대 테네시의 가장자리 수비. 워싱턴은 테네시 러닝을 제한해야 압박 기회를 늘릴 수 있습니다.",
+awayPlan:["다니엘스의 기동성과 러닝을 결합해 수비 숫자를 흔든다.","상대 러닝을 막아 긴 3다운을 강요한다.","리시버 타깃을 분산하고 레드존에서 TD를 확보한다."],
+homePlan:["다니엘스의 스크램블 출구를 지키고 첫 태클을 마무리한다.","러닝과 플레이액션으로 QB에게 편한 패스를 만든다.","턴오버 없이 후반까지 접전을 유지한다."],
+riskNote:"TEN 열세. 워싱턴 공격의 우위를 보지만 원정과 QB 기동성 대응은 변수입니다.",
+source:nfl},
+{
+id:"phi-ari",away:"PHI",home:"ARI",name:"이글스 vs 카디널스",time:"12.07 월 06:05",pick:"PHI",dog:"ARI",risk:5,
+overview:"이글스를 선택합니다. 필라델피아가 러닝과 수비로 경기의 속도를 잡아야 합니다.",
+injury:"PHI: Jalen Hurts(QB)는 IR. ARI: Carson Beck(QB)의 등 상태와 실제 선발 여부 확인 필요. 양 팀 최종 명단 미확정.",
+match:"바클리의 러닝 대 카디널스 전방 수비. 애리조나는 QB 보호를 유지하면서 필라델피아 수비를 상대로 볼을 지켜야 합니다.",
+awayPlan:["러닝으로 짧은 3다운을 만들고 대체 QB의 부담을 줄인다.","상대 QB에게 내부 압박을 주고 빅플레이를 제한한다.","스페셜팀과 볼 관리에서 우위를 확보한다."],
+homePlan:["바클리의 러닝 갭을 지키고 캐치 후 전진을 제한한다.","선발 QB에 맞춰 퀵 패스와 스크린을 활용한다.","접전에서 레드존 기회를 TD로 연결한다."],
+riskNote:"ARI 열세. 양 팀 QB·공격 가용성의 불확실성을 반영했습니다.",
+source:nfl},
+{
+id:"mia-den",away:"MIA",home:"DEN",name:"돌핀스 vs 브롱코스",time:"12.07 월 06:05",pick:"DEN",dog:"MIA",risk:2,
+overview:"덴버의 강한 우세입니다. 마이애미가 덴버의 압박을 버티고 실책을 줄여야 합니다.",
+injury:"MIA: Malik Willis(QB)는 IR. 실제 선발 QB와 OL 가용성을 확인해야 합니다. DEN의 최종 리시버·세컨더리 상태도 주시.",
+match:"덴버의 홈 패스 러시 대 마이애미 QB 보호. 마이애미가 러닝과 짧은 패스로 3다운 거리를 줄이는 것이 필수입니다.",
+awayPlan:["러닝과 빠른 패스로 덴버의 압박을 늦춘다.","보 닉스의 스크램블을 제한하고 장거리 패스를 막는다.","턴오버 없이 초반 큰 점수 차를 피한다."],
+homePlan:["마이애미 OL에 압박을 주고 긴 3다운을 만든다.","러닝으로 닉스의 부담을 줄이고 공격권을 유지한다.","압도적 우세에서도 불필요한 턴오버를 피한다."],
+riskNote:"MIA 열세. 전력 차이와 덴버 홈 수비를 반영해 낮은 단계.",
+source:odds},
+{
+id:"car-min",away:"CAR",home:"MIN",name:"팬서스 vs 바이킹스",time:"12.07 월 06:25",pick:"MIN",dog:"CAR",risk:4,
+overview:"바이킹스를 선택합니다. 다만 미네소타 QB와 공격 자원들의 최종 가용성은 확인이 필요합니다.",
+injury:"MIN: Kyler Murray의 햄스트링 회복과 실제 선발 여부, Jordan Addison의 복귀 상태 확인 필요. CAR 최종 OL·CB 명단도 확인.",
+match:"미네소타의 다양한 수비 압박 대 브라이스 영과 팬서스 OL. 팬서스가 러닝으로 짧은 3다운을 만들 수 있느냐가 중요합니다.",
+awayPlan:["러닝과 퀵 패스로 영이 압박을 오래 받지 않게 한다.","미네소타의 QB에 맞춰 압박과 커버리지를 조정한다.","레드존에서 FG 대신 TD를 확보한다."],
+homePlan:["압박 위치와 커버리지를 바꿔 영의 첫 판단을 어렵게 만든다.","선발 QB의 강점에 맞춰 러닝과 플레이액션을 활용한다.","턴오버를 피하고 수비 우위를 점수로 연결한다."],
+riskNote:"CAR 열세. 미네소타 QB 선발 여부가 바뀌면 신뢰도를 조정해야 합니다.",
+source:nfl},
+{
+id:"buf-ne",away:"BUF",home:"NE",name:"빌스 vs 패트리어츠",time:"12.07 월 06:25",pick:"BUF",dog:"NE",risk:3,
+overview:"빌스를 선택합니다. 뉴잉글랜드가 QB와 OL 공백을 메우면서 러닝과 수비로 경기 속도를 낮춰야 합니다.",
+injury:"12/2 Patriots 공식 리포트: Drake Maye(QB·비골), Will Campbell(T·발목), Christian Barmore(DT·무릎) 등 훈련 불참. 경기 출전 여부는 최종 판정 전.",
+match:"앨런의 기동성과 빌스 공격 대 뉴잉글랜드 수비. 패트리어츠 공격은 QB와 OL의 가용성에 따라 러닝과 빠른 패스를 얼마나 유지할지가 중요합니다.",
+awayPlan:["러닝과 플레이액션으로 뉴잉글랜드 수비를 움직인다.","선발 QB에게 압박을 주고 짧은 패스 뒤 추가 야드를 제한한다.","원정에서 초반 실책을 피하고 공격 리듬을 확보한다."],
+homePlan:["선발 QB의 상태에 맞춰 러닝과 짧은 패스를 적극 활용한다.","앨런의 스크램블 출구를 지키고 깊은 패스를 제한한다.","필드 포지션과 긴 드라이브로 빌스 공격 기회를 줄인다."],
+riskNote:"NE 열세. 메이와 OL의 출전 여부가 가장 중요한 변수입니다.",
+source:"https://www.patriots.com/news/week-13-injury-report-patriots-vs-bills"},
+{
+id:"hou-pit",away:"HOU",home:"PIT",name:"텍산스 vs 스틸러스",time:"12.07 월 10:20",tag:"SNF",pick:"HOU · 근소",dog:"PIT",risk:7,
+overview:"텍산스를 근소하게 선택하지만 피츠버그 홈 수비가 경기를 저득점 접전으로 만들면 업셋 가능성이 높습니다.",
+injury:"PIT 선발 QB와 양 팀 OL·패스 러시 자원의 최종 상태를 확인해야 합니다. 이전 경기의 선발 상황을 이번 경기 확정으로 간주하지 않습니다.",
+match:"스트라우드의 패스 보호 대 피츠버그 수비 전방. 반대편에서는 텍산스의 러닝 수비와 스틸러스 QB 보호가 중요합니다.",
+awayPlan:["러닝과 퀵 패스로 피츠버그 압박을 늦춘다.","상대 QB에게 내부 압박을 주고 긴 3다운을 만든다.","저득점 접전에서 볼과 필드 포지션을 지킨다."],
+homePlan:["러닝을 유지해 선발 QB에게 유리한 패스 상황을 만든다.","스트라우드의 첫 리드를 제한하고 내부 압박을 넣는다.","홈에서 턴오버와 스페셜팀으로 짧은 필드를 만든다."],
+riskNote:"PIT는 근소한 배당상 열세. 홈 수비와 접전 가능성을 반영해 7단계.",
+source:odds},
+{
+id:"dal-sea",away:"DAL",home:"SEA",name:"카우보이스 vs 시호크스",time:"12.08 화 10:15",tag:"MNF",pick:"SEA",dog:"DAL",risk:5,
+overview:"홈 시애틀을 선택합니다. 댈러스가 러닝 수비의 문제를 해결하지 못하면 시애틀이 공격 균형을 잡기 좋습니다.",
+injury:"SEA: Sam Darnold(QB)의 건강과 최종 선발 여부 확인 필요. DAL: QB·OL 및 수비 전방의 월요일 경기 최종 리포트 확인.",
+match:"시애틀 러닝 대 댈러스 수비 전방. 댈러스 공격은 시애틀 수비의 압박을 상대로 프레스캇을 보호해야 합니다.",
+awayPlan:["시애틀 러닝을 먼저 제한해 긴 패스 상황을 만든다.","러닝과 퀵 패스로 프레스캇의 보호 부담을 줄인다.","원정 소음 속 보호 호출과 볼 관리를 안정시킨다."],
+homePlan:["러닝으로 댈러스 수비를 당긴 뒤 플레이액션을 활용한다.","프레스캇에게 압박을 주고 중간 패스 뒤 즉시 태클한다.","턴오버를 줄이고 홈에서 초반 리드를 만든다."],
+riskNote:"DAL 열세. 시애틀 QB의 실제 상태와 댈러스 수비의 대응에 따라 조정할 수 있습니다.",
+source:nfl}
+];
+let selected="kc-lar",filter="all",state={};
+try{state=JSON.parse(localStorage.getItem("nfl-pickem-2026-week13")||"{}")}catch(e){state={}}
+function data(id){return state[id]||(state[id]={pick:"",note:""})}
+function save(){try{localStorage.setItem("nfl-pickem-2026-week13",JSON.stringify(state))}catch(e){}}
+function esc(s){return String(s||"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderGames(){
+const list=games.filter(g=>filter==="all"||(filter==="upset"&&g.risk>=6)||(filter==="unpicked"&&!data(g.id).pick));
+document.getElementById("games").innerHTML=list.length?list.map(g=>`<button class="game ${g.id===selected?"active":""}" data-game="${g.id}"><div class="top"><span>${g.tag||"WEEK 13"}</span><span>${g.time} KST</span></div><h3>${g.name}</h3><div class="bottom"><span>추천 · ${g.pick}</span><span class="badge ${g.risk>=6?"high":""}">${g.dog} 업셋 ${g.risk}/10</span></div></button>`).join(""):'<div class="empty">조건에 맞는 경기가 없습니다.</div>';
+document.querySelectorAll("[data-game]").forEach(b=>b.onclick=()=>{selected=b.dataset.game;render()})
+}
+function renderDetail(){
+const g=games.find(x=>x.id===selected),s=data(g.id);
+document.getElementById("detail").innerHTML=`<div class="detailtop"><div class="label">${g.tag||"WEEK 13"} / MATCHUP</div><h2>${g.name}</h2><div class="sub">${g.time} KST · ${g.away} 원정 / ${g.home} 홈</div><div class="stats"><div class="stat"><small>추천 픽 · 잠정</small><b class="accent">${g.pick}</b></div><div class="stat"><small>배당상 열세 팀</small><b>${g.dog}</b></div><div class="stat"><small>업셋 가능성</small><b>${g.risk} / 10</b></div></div></div>
+<div class="content"><div class="grid">
+<div class="box wide"><h3>한 줄 전망</h3><p>${g.overview}</p></div>
+<div class="box wide"><h3>주요 부상 & 선발 변수</h3><p>${g.injury}</p><p class="muted">훈련 참가 여부는 공식 경기 출전 판정이 아닙니다. 최종 리포트와 경기 당일 비활성 명단을 확인하세요.</p></div>
+<div class="box wide"><h3>핵심 상성</h3><p>${g.match}</p></div>
+<div class="box wide"><h3>양 팀의 승리 방정식</h3><div class="formula"><div class="team"><h4>${g.away} · 원정</h4><ol>${g.awayPlan.map(x=>`<li>${x}</li>`).join("")}</ol></div><div class="team"><h4>${g.home} · 홈</h4><ol>${g.homePlan.map(x=>`<li>${x}</li>`).join("")}</ol></div></div><p class="muted">현재 정보를 바탕으로 한 전략 제안이며 실제 플레이콜 예측은 아닙니다.</p></div>
+<div class="box"><h3>업셋 가능성 · ${g.dog} ${g.risk}/10</h3><div class="meter">${Array.from({length:10},(_,i)=>`<i class="${i<g.risk?"on":""}"></i>`).join("")}</div><p>${g.riskNote}</p><p class="muted">1~3 낮음 · 4~6 주의 · 7~10 높음. 주관적 위험도이며 승률이 아닙니다.</p></div>
+<div class="box"><h3>징크스 & 상대 전적</h3><p>이번 업데이트에서는 검증된 징크스를 별도로 반영하지 않았습니다. 과거 전적은 선수 구성과 현재 전력 변화를 함께 고려해야 합니다.</p></div>
+<div class="box wide"><h3>나의 픽</h3><div class="pickrow"><button class="pick ${s.pick===g.away?"on":""}" data-pick="${g.away}">${g.away} 승</button><button class="pick ${s.pick===g.home?"on":""}" data-pick="${g.home}">${g.home} 승</button><button class="pick" data-pick="">선택 지우기</button></div></div>
+<div class="box wide"><h3>관전 메모</h3><textarea id="note" placeholder="최종 부상 리포트 확인 후 픽을 바꿀 조건 등을 적어두세요.">${esc(s.note)}</textarea><p class="muted">입력하면 이 브라우저에 자동 저장됩니다.</p></div>
+</div><div class="sources">경기별 참고: <a href="${g.source}" target="_blank" rel="noopener">경기·부상 정보 ↗</a> · <a href="${nfl}" target="_blank" rel="noopener">NFL 부상 리포트 ↗</a> · <a href="${schedule}" target="_blank" rel="noopener">NFL 일정 ↗</a> · <a href="${odds}" target="_blank" rel="noopener">12/2 배당 기준 ↗</a></div></div>`;
+document.querySelectorAll("[data-pick]").forEach(b=>b.onclick=()=>{s.pick=b.dataset.pick;save();render()});
+document.getElementById("note").oninput=e=>{s.note=e.target.value;save()}
+}
+function render(){renderGames();renderDetail()}
+document.querySelectorAll("[data-filter]").forEach(b=>b.onclick=()=>{filter=b.dataset.filter;document.querySelectorAll("[data-filter]").forEach(x=>x.classList.toggle("active",x===b));renderGames()});
+render();
+</script>
+</body>
+</html>
